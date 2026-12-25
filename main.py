@@ -1,8 +1,10 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, status
 
 from config import settings
 
 from app.routes.health import router as health_router
+
+from app.schemas.response import ApiResponse
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -13,12 +15,13 @@ app = FastAPI(
 
 app.include_router(health_router, prefix=settings.API_PREFIX)
 
-@app.get(f"{settings.API_PREFIX}/")
+@app.get(f"{settings.API_PREFIX}/", response_model=ApiResponse[dict], status_code=status.HTTP_200_OK)
 def root():
-    return {
-        "message": f"Welcome to {settings.APP_NAME}",
-        "version": settings.APP_VERSION,
-    }
+    return ApiResponse(
+        message= f"Welcome to {settings.APP_NAME}",
+        data= settings.APP_VERSION,
+    )
+        
 
 
 if __name__ == "__main__":
