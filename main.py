@@ -13,7 +13,6 @@ app = FastAPI(
 
 app.include_router(health_router, prefix=settings.API_PREFIX)
 
-
 @app.get(f"{settings.API_PREFIX}/")
 def root():
     return {
