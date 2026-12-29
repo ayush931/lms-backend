@@ -8,6 +8,8 @@ from app.schemas.response import ApiResponse
 
 from app.core.logger import configure_logging
 
+from app.core.lifespan import lifespan
+
 configure_logging()
 
 
@@ -16,6 +18,7 @@ app = FastAPI(
     description="Learning management system Backend",
     version=settings.APP_VERSION,
     debug=settings.DEBUG,
+    lifespan=lifespan
 )
 
 app.include_router(health_router, prefix=settings.API_PREFIX)

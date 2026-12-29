@@ -1,10 +1,9 @@
-from fastapi import APIRouter, Depends, HTTPException, status
-from typing import Annotated
-from sqlalchemy.orm import Session
+from fastapi import APIRouter, HTTPException, status
 from sqlalchemy import text
+
 from sqlalchemy.exc import SQLAlchemyError
 
-from app.db.database import get_db
+from app.core.dependencies import DBSession
 
 from app.schemas.response import ApiResponse
 
@@ -25,7 +24,7 @@ def get_health():
 @router.get(
     "/database", status_code=status.HTTP_200_OK, response_model=ApiResponse[dict]
 )
-def database_health(db: Annotated[Session, Depends(get_db)]):
+def database_health(db: DBSession):
     try:
         db.execute(text("SELECT 1"))
 
