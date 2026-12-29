@@ -8,25 +8,28 @@ from app.db.database import get_db
 
 from app.schemas.response import ApiResponse
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 router = APIRouter(prefix="/health", tags=["Health"])
 
 
 @router.get("/", status_code=status.HTTP_200_OK, response_model=ApiResponse[dict])
 def get_health():
-    return ApiResponse(
-        message="Backend is healthy"
-    )
+    logger.info("Backend is healthy")
+    return ApiResponse(message="Backend is healthy")
 
 
-@router.get("/database", status_code=status.HTTP_200_OK, response_model=ApiResponse[dict])
+@router.get(
+    "/database", status_code=status.HTTP_200_OK, response_model=ApiResponse[dict]
+)
 def database_health(db: Annotated[Session, Depends(get_db)]):
     try:
         db.execute(text("SELECT 1"))
 
-        return ApiResponse(
-            message="Database is healthy"
-        )
+        return ApiResponse(message="Database is healthy")
 
     except SQLAlchemyError as exc:
         raise HTTPException(

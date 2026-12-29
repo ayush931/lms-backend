@@ -14,10 +14,7 @@ config = context.config
 
 # Use the app's database URL for both offline and online migrations.
 # "%" is escaped because the config parser treats it as interpolation.
-config.set_main_option(
-    "sqlalchemy.url",
-    settings.DATABASE_URL
-)
+config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.

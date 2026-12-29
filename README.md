@@ -9,3 +9,6 @@
 ## 4. write the fastapi code in main.py and execute uv run uvicorn main:app --reload
 
 ## 5. uv add --dev ruff
+
+
+<!-- github workflow, ci, cd, aws configuration, redis, mongodb, kafka, docker, docker-compose -->
