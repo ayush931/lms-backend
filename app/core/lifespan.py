@@ -13,6 +13,7 @@ from config import settings
 
 logger = logging.getLogger(__name__)
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logging.info(f"Starting: {settings.APP_NAME}")

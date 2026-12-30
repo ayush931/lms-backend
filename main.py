@@ -18,7 +18,7 @@ app = FastAPI(
     description="Learning management system Backend",
     version=settings.APP_VERSION,
     debug=settings.DEBUG,
-    lifespan=lifespan
+    lifespan=lifespan,
 )
 
 app.include_router(health_router, prefix=settings.API_PREFIX)
